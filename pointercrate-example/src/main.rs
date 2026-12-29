@@ -75,7 +75,7 @@ async fn rocket() -> _ {
         .with_page(ProfileTab)
         // Tab where users can initiate player claims and manage their claimed players
         .with_page(ListIntegrationTab("https://discord.gg/tMBzYP77ag"))
-        // Tab where website moderators can manage permissions. 
+        // Tab where website moderators can manage permissions.
         // The vector below specified which permissions a user needs to have for the tab to be displayed.
         .with_page(UsersTab(vec![MODERATOR, LIST_ADMINISTRATOR]))
         // Tab where list helpers can manage demons
@@ -122,21 +122,21 @@ fn page_configuration() -> PageConfiguration {
     let nav_bar = NavigationBar::new("/static/images/path/to/your/logo.png")
         .with_item(
             TopLevelNavigationBarItem::new(
-            "/demonlist/",
-            // Pointercrate uses the "maud" create as its templating engine. 
-            // It allows you to describe HTML via Rust macros that allow you to dynamically generate content using
-            // a Rust-like syntax and by interpolating and Rust variables from surrounding scopes (as long as the
-            // implement the `Render` trait). See https://maud.lambda.xyz/ for details.
-            html! {
-                span {
-                    "Demonlist"
-                }
-            },
-        )
-        // Add a drop down to the demonlist item, just like on pointercrate.com
-        .with_sub_item("/demonlist/statsviewer/", html! {"Stats Viewer"})
-        .with_sub_item("/demonlist/?submitter=true", html! {"Record Submitter"})
-        .with_sub_item("/demonlist/?timemachine=true", html! {"Time Machine"}),
+                "/demonlist/",
+                // Pointercrate uses the "maud" create as its templating engine.
+                // It allows you to describe HTML via Rust macros that allow you to dynamically generate content using
+                // a Rust-like syntax and by interpolating and Rust variables from surrounding scopes (as long as the
+                // implement the `Render` trait). See https://maud.lambda.xyz/ for details.
+                html! {
+                    span {
+                        "Demonlist"
+                    }
+                },
+            )
+            // Add a drop down to the demonlist item, just like on pointercrate.com
+            .with_sub_item("/demonlist/statsviewer/", html! {"Stats Viewer"})
+            .with_sub_item("/demonlist/?submitter=true", html! {"Record Submitter"})
+            .with_sub_item("/demonlist/?timemachine=true", html! {"Time Machine"}),
         )
         .with_item(TopLevelNavigationBarItem::new(
             "/login/",
@@ -150,13 +150,16 @@ fn page_configuration() -> PageConfiguration {
     // A footer consists of a copyright notice, an arbitrary amount of columns
     // displayed below it, side-by-side, and potentially some social media links to
     // your team
-    let footer = Footer::new(html! {
-        "© Copyright <year> <your website>"
-        br;
-        "All rights reserved"
-        br;
-        "<your website> and <your demonlist> are in no way affiliated with RobTopGamesAB ® or pointercrate.com"
-    }, html! { "No terms of use" })
+    let footer = Footer::new(
+        html! {
+            "© Copyright <year> <your website>"
+            br;
+            "All rights reserved"
+            br;
+            "<your website> and <your demonlist> are in no way affiliated with RobTopGamesAB ® or pointercrate.com"
+        },
+        html! { "No terms of use" },
+    )
     // Add a column with links for various list-related highlights
     .with_column(FooterColumn::LinkList {
         heading: "Demonlist",

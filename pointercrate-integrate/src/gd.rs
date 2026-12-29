@@ -121,9 +121,10 @@ impl GeometryDashConnector {
     }
 
     async fn make_request(&self, url: String, body: String) -> Result<String, reqwest::Error> {
-        let response = self.http_client
+        let response = self
+            .http_client
             .post(url)
-              // boomlings.com rejects any request with a User-Agent header set, so make sure reqwest doesn't "helpfully" add one
+            // boomlings.com rejects any request with a User-Agent header set, so make sure reqwest doesn't "helpfully" add one
             .headers(HeaderMap::new())
             .body(body)
             .header(CONTENT_TYPE, "application/x-www-form-urlencoded")
